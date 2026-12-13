@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {createDay} from '../game/src/lake.js';
+import {SPECIES,selectSpecies} from '../game/src/species.js';
+import {buy} from '../game/src/shop-orders.js';
+import {fightStep} from '../game/src/fight.js';
+assert.equal(SPECIES.length,14);assert.equal(new Set(SPECIES.map(s=>s.name)).size,14);
+const s=createDay(4);s.bait='moth';s.zone=2;s.gear.lantern=3;for(let i=0;i<10000;i++)assert.notEqual(selectSpecies(s).id,13);s.hour=22;let legendary=false;for(let i=0;i<1000;i++)if(selectSpecies(s).id===13)legendary=true;assert.ok(legendary);
+s.coins=9999;for(const key of ['rod','line','reel','lantern']){s.gear[key]=0;for(let i=0;i<3;i++)assert.ok(buy(s,key));const coins=s.coins;assert.equal(buy(s,key),false);assert.equal(s.coins,coins)}s.coins=0;assert.equal(buy(s,'moth'),false);
+function fight(gear){const a=createDay();a.gear={...a.gear,...gear};a.mode='fight';a.phaseTime=1;a.held=true;a.steer=-.8;a.fish={species:SPECIES[1],distance:30,stamina:1,tension:.5,danger:0,slack:0};fightStep(a,.1);return a;}assert.ok(fight({reel:3}).fish.distance<fight({reel:0}).fish.distance);
+console.log('PASS 14 unique species, night-only legendary, night availability, upgrade levels/caps, unaffordable purchases, functional reel speed');
