@@ -1,0 +1,6 @@
+import {advanceClock,announce,splash} from './lake.js';
+import {sound} from './audio.js';
+import {updateOrders} from './shop-orders.js';
+export function landCatch(s){const f=s.fish,sp=f.species;const weight=+(sp.min+s.random()*(sp.max-sp.min)).toFixed(2);const length=Math.round(15+Math.sqrt(weight)*23+s.random()*8);const value=Math.round(sp.value*weight*(1+(s.combo-1)*.18));s.catch={species:sp,weight,length,value,new:!s.log[sp.id],record:!s.log[sp.id]||weight>s.log[sp.id].best,multiplier:s.combo};s.mode='landing';s.phaseTime=0;s.held=false;splash(s,f.x,f.y,50,sp.color);sound('catch');}
+export function decideCatch(s,keep){if(!s.catch)return;const c=s.catch;s.catches++;let r=s.log[c.species.id]||(s.log[c.species.id]={count:0,best:0,value:0});r.count++;r.best=Math.max(r.best,c.weight);if(keep){s.coins+=c.value;s.earnings+=c.value;r.value+=c.value;updateOrders(s,c);}else{s.goodwill+=Math.ceil(c.weight*3);announce(s,'Returned to the lake. +'+Math.ceil(c.weight*3)+' goodwill');}advanceClock(s,.48);s.catch=null;s.fish=null;s.mode='aim';s.phaseTime=0;s.held=false;}
+export function dayGrade(s){return s.won?'S · LANTERN KEEPER':s.earnings>=400?'A · LAKE FRIEND':s.catches>=4?'B · RISING ANGLER':'C · A QUIET DAY';}
