@@ -1,0 +1,6 @@
+[
+  {"name":"1-cover.jpg","query":"?shot=cover&seed=721"},
+  {"name":"2-cast.jpg","query":"?shot=cast&seed=721"},
+  {"name":"3-log-shop.jpg","query":"?shot=log-shop&seed=721"},
+  {"name":"4-night.jpg","query":"?shot=night&seed=721"}
+]
